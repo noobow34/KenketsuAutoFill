@@ -28,6 +28,8 @@
 
 ---
 
+![献血 事前問診 自動記入 — 保存した回答で、ラブラッドの事前問診を自動入力](docs/images/overview.png)
+
 # 献血 事前問診 自動記入（KenketsuAutoFill）
 
 献血Web会員サービス「ラブラッド」の**事前問診**を、保存しておいた回答で自動入力する Windows デスクトップアプリです。
@@ -41,7 +43,7 @@
 
 ## ダウンロード
 
-### ⬇ [最新版をダウンロード（v1.0.0）](https://github.com/noobow34/KenketsuAutoFill/releases/download/v1.0.0/KenketsuAutoFill-v1.0.0-win-x64.exe)
+### ⬇ [最新版をダウンロード（v1.1.0）](https://github.com/noobow34/KenketsuAutoFill/releases/download/v1.1.0/KenketsuAutoFill-v1.1.0-win-x64.exe)
 
 ダウンロードした exe をそのまま実行するだけです。
 インストール作業や .NET ランタイムの導入は不要です（自己完結・単一ファイル）。
