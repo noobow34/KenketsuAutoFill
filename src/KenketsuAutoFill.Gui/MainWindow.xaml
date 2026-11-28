@@ -145,6 +145,12 @@
             </StackPanel>
         </StackPanel>
 
+        <!-- 動かないときの連絡先 -->
+        <TextBlock TextWrapping="Wrap" Foreground="#555" Margin="0,4,0,0">
+            <Run Text="サイトの画面構成が変わると動かなくなることがあります。動かないときは " />
+            <Hyperlink NavigateUri="https://forms.gle/H5UpkMp8qQMnoujp8" RequestNavigate="ContactLink_RequestNavigate">不具合の連絡フォーム</Hyperlink>
+            <Run Text=" からご連絡ください（ID・パスワードや回答内容は書かないでください）。" />
+        </TextBlock>
         </StackPanel>
         </ScrollViewer>
 

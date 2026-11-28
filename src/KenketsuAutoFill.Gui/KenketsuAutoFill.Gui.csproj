@@ -26,7 +26,12 @@
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>ja;en</SatelliteResourceLanguages>
+    <ApplicationIcon>自動献血チェックリストアイコン.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="自動献血チェックリストアイコン.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\KenketsuAutoFill.Core\KenketsuAutoFill.Core.csproj" />

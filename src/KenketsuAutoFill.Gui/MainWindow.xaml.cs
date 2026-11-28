@@ -247,9 +247,12 @@ public partial class MainWindow : Window
                     break;
                 case LoginStatus.Failed:
                     Log("ログインに失敗しました。ID・パスワードを確認してください。（自動での再試行はしません）");
+                    Log($"  正しい ID・パスワードでも失敗する場合は、不具合の連絡フォームからご連絡ください: {AppInfo.ContactFormUrl}");
                     break;
                 default:
-                    Log("ログイン結果を判定できませんでした。ブラウザの画面を確認してください。");
+                    ReportProblem("ログイン結果を判定できませんでした",
+                        "ログイン後の画面を判定できませんでした。ブラウザの画面を確認してください。" +
+                        string.Concat(result.Messages.Select(m => "\n・" + m)));
                     break;
             }
             foreach (var m in result.Messages)
@@ -268,8 +271,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Log($"エラー: {ex.Message}");
-            MessageBox.Show(this, ex.Message, "エラー", MessageBoxButton.OK, MessageBoxImage.Warning);
+            ReportProblem("自動入力を止めました", ex.Message);
         }
         finally
         {
@@ -289,7 +291,8 @@ public partial class MainWindow : Window
                 Log($"「{start.ClickedLabel}」を押しました。（{_session.CurrentTitle}）");
                 return true;
             case StartStatus.Unknown:
-                Log($"「{start.ClickedLabel}」を押しましたが、画面の変化を確認できませんでした。ブラウザを確認してください。");
+                ReportProblem("画面が変わりませんでした",
+                    $"「{start.ClickedLabel}」を押しましたが、画面の変化を確認できませんでした。ブラウザを確認してください。");
                 return false;
             default:
                 Log("「事前問診を開始」ボタンが見つかりませんでした。");
@@ -302,6 +305,9 @@ public partial class MainWindow : Window
                 {
                     Log($"  この一覧は次のファイルにも保存しました: {start.DiagnosticsFile}");
                 }
+                ReportProblem("「事前問診回答の開始」ボタンが見つかりませんでした",
+                    "ログイン後の画面に「事前問診回答の開始」ボタンが見つかりませんでした。",
+                    "献血の当日でない、受付時間外、または今日はすでに回答済みの可能性があります。これらに当てはまらないのに見つからない場合は、下の連絡フォームからご連絡ください。");
                 return false;
         }
     }
@@ -327,9 +333,9 @@ public partial class MainWindow : Window
         }
         catch (QuestionnaireException ex)
         {
-            Log($"自動入力を止めました: {ex.Message}");
             Log("ブラウザはその画面のままです。続きはご自身で入力するか、回答の設定を直して「今の画面から入力を続ける」を押してください。");
-            MessageBox.Show(this, ex.Message, "自動入力を止めました", MessageBoxButton.OK, MessageBoxImage.Warning);
+            ReportProblem("自動入力を止めました", ex.Message,
+                "回答の設定（未回答・詳細の選び忘れなど）が原因の場合は、「回答を設定する」で直してから「今の画面から入力を続ける」を押してください。");
         }
     }
 
@@ -355,8 +361,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Log($"エラー: {ex.Message}");
-            MessageBox.Show(this, ex.Message, "エラー", MessageBoxButton.OK, MessageBoxImage.Warning);
+            ReportProblem("自動入力を止めました", ex.Message);
         }
         finally
         {
@@ -467,6 +472,20 @@ public partial class MainWindow : Window
         MealCombo.IsEnabled = !busy;
         CaptureCheckBox.IsEnabled = !busy;
         SleepCombo.IsEnabled = !busy;
+    }
+
+    /// <summary>自動入力が止まったことを状況欄とエラー画面（連絡フォームへのリンク付き）で知らせる。</summary>
+    private void ReportProblem(string title, string message, string? note = null)
+    {
+        Log($"{title}: {message}");
+        Log($"  何度試しても止まる場合は、不具合の連絡フォームからご連絡ください: {AppInfo.ContactFormUrl}");
+        ErrorDialog.Show(this, title, message, note);
+    }
+
+    private void ContactLink_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+    {
+        ErrorDialog.OpenContactForm();
+        e.Handled = true;
     }
 
     private void ShowInputError(string message) =>
