@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KenketsuAutoFill.Cli/KenketsuAutoFill.Cli.csproj" />
+    <Project Path="src/KenketsuAutoFill.Core/KenketsuAutoFill.Core.csproj" />
+    <Project Path="src/KenketsuAutoFill.Gui/KenketsuAutoFill.Gui.csproj" />
+  </Folder>
+</Solution>

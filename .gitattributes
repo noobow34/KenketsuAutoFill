@@ -1,0 +1,4 @@
+* text=auto
+# 取り込んだライブラリは改変しない（ハッシュが変わらないよう改行変換しない）
+tests/mock-assets/vendor/** -text
+

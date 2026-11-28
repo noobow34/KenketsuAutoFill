@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>KenketsuAutoFill.Gui</RootNamespace>
+    <AssemblyName>KenketsuAutoFill</AssemblyName>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      配布は「ダウンロードしてすぐ動く単一 exe」。.NET ランタイムを同梱する。
+      IncludeAllContentForSelfExtract を付けて、appsettings.json と Selenium Manager（ブラウザのドライバーを
+      自動で用意する selenium-manager.exe）も exe の中に入れる。実行時は一時フォルダに展開され、
+      AppContext.BaseDirectory がそこを指すので、どちらもそのまま見つかる。
+      WPF はトリミング非対応なので PublishTrimmed は使わない。
+    -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>ja;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KenketsuAutoFill.Core\KenketsuAutoFill.Core.csproj" />
+  </ItemGroup>
+
+</Project>

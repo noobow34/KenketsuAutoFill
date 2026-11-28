@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>入力内容確認</title>
+</head>
+<body>
+<!-- テスト用の模擬確認画面（本番の回答内容を含まないように新規作成） -->
+<h2>問診への事前回答</h2>
+<h3>入力内容の確認（回答はまだ完了していません）</h3>
+<p>入力内容に誤りがないか確認してください。以下の内容でよろしければ「確認」を押してください。</p>
+<p>（テスト用の模擬画面のため、回答内容は表示しません）</p>
+<!-- 本番の確認画面は回答一覧で縦に長いので、スクロールが必要な長さにしておく -->
+<div style="height: 4000px; border-left: 4px solid #ddd; padding-left: 8px;">（回答一覧の代わりの余白）</div>
+<div>
+  <a href="#" class="mod-btn is-large is-arrow-r has-w-m280px to-disable"
+     onclick="var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(null,'confirm','');}return false};return b();">確認</a>
+  <a href="#" class="mod-btn is-arrow-l-s is-outline has-w-m180px"
+     onclick="var b=function(){if(typeof jsfcljs == 'function'){jsfcljs(null,'back','');}return false};return b();">戻る</a>
+</div>
+<script src="mock.js"></script>
+</body>
+</html>

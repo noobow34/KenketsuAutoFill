@@ -1,0 +1,162 @@
+<Window x:Class="KenketsuAutoFill.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="献血 事前問診 自動記入（非公式）"
+        Width="1100" Height="860" MinWidth="820" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Yu Gothic UI" FontSize="14"
+        Loaded="Window_Loaded" Closing="Window_Closing">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="540" MinWidth="440" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" MinWidth="240" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 左列: 操作（縦に収まらないときはスクロール） -->
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+        <StackPanel>
+
+        <!-- 注意書き -->
+        <Border DockPanel.Dock="Top" Background="#FFF4E5" BorderBrush="#F0B45A" BorderThickness="1"
+                CornerRadius="6" Padding="12" Margin="0,0,0,12">
+            <TextBlock TextWrapping="Wrap" Foreground="#5A3A00">
+                <Run FontWeight="Bold">最後の「確認」（送信）はツールでは押しません。</Run>
+                <LineBreak />
+                「入力内容確認」画面で止まります。内容を確認し、ご自身で送信してください。体調・服薬・渡航歴などは毎回変わることがあります。
+                <LineBreak />
+                <Run FontWeight="Bold">同意（献血の同意・血液の有効利用）と「注意事項を全て確認しました」も「回答を設定する」で保存した内容で自動入力されます。</Run>
+                同意の説明と注意事項はご自身で読んでください。
+                <LineBreak />
+                事前問診は献血の当日のみ回答できます。受付に反映されるまで約15分かかるため、早めに回答してください。
+            </TextBlock>
+        </Border>
+
+        <!-- ログイン情報 -->
+        <GroupBox DockPanel.Dock="Top" Header="ラブラッドのログイン情報" Padding="10" Margin="0,0,0,12">
+            <StackPanel>
+                <!-- 保存済みのとき -->
+                <Border x:Name="SavedPanel" Background="#E8F5E9" BorderBrush="#66BB6A" BorderThickness="1"
+                        CornerRadius="6" Padding="12" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#1B5E20" Margin="0,0,0,6">
+                            <Run Text="✔" /> <Run Text="ログイン情報はこのPCに保存済みです" />
+                        </TextBlock>
+                        <Grid Margin="4,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="ラブラッド ID：" Foreground="#2E7D32" />
+                            <TextBlock x:Name="SavedIdText" Grid.Column="1" FontFamily="Consolas" FontSize="15" />
+                            <TextBlock Grid.Row="1" Text="パスワード：" Foreground="#2E7D32" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="保存済み（表示はしません）" />
+                        </Grid>
+                        <TextBlock TextWrapping="Wrap" Foreground="#33691E" Margin="0,0,0,8"
+                                   Text="このまま下のボタンを押せば、保存済みの情報でログインします。" />
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="EditButton" Content="別の ID・パスワードを入力する" Padding="10,4"
+                                    Margin="0,0,8,0" Click="EditButton_Click" />
+                            <Button x:Name="ForgetButton" Content="保存した情報を削除" Padding="10,4"
+                                    Click="ForgetButton_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 未保存のとき / 入力し直すとき -->
+                <StackPanel x:Name="InputPanel">
+                    <Border x:Name="NotSavedBanner" Background="#F5F5F5" CornerRadius="6" Padding="8" Margin="0,0,0,8">
+                        <TextBlock Text="ログイン情報は保存されていません。ID とパスワードを入力してください。"
+                                   TextWrapping="Wrap" Foreground="#444" />
+                    </Border>
+
+                    <TextBlock Text="ラブラッド ID（10桁の数字）" Margin="0,0,0,2" />
+                    <TextBox x:Name="IdBox" MaxLength="12" Padding="4" Margin="0,0,0,8"
+                             InputScope="Number" AutomationProperties.Name="ラブラッド ID" />
+
+                    <TextBlock Text="パスワード" Margin="0,0,0,2" />
+                    <PasswordBox x:Name="PasswordBox" Padding="4" Margin="0,0,0,8"
+                                 AutomationProperties.Name="パスワード" />
+
+                    <CheckBox x:Name="SaveCheckBox" IsChecked="True" Margin="0,0,0,8"
+                              Content="ログインに成功したら、このPCに保存する（Windows 資格情報マネージャー）" />
+
+                    <Button x:Name="UseSavedButton" Content="入力をやめて、保存済みの情報を使う" Padding="10,4"
+                            HorizontalAlignment="Left" Visibility="Collapsed" Click="UseSavedButton_Click" />
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- 回答 -->
+        <GroupBox DockPanel.Dock="Top" Header="回答" Padding="10" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock x:Name="AnswerStatusText" TextWrapping="Wrap" Margin="0,0,0,6" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <Button x:Name="EditAnswersButton" Content="回答を設定する…" Padding="10,4" Margin="0,0,8,0"
+                            Click="EditAnswersButton_Click"
+                            ToolTip="問診の全項目の回答を選んで保存します" />
+                    <Button x:Name="DeleteAnswersButton" Content="保存した回答を削除" Padding="10,4"
+                            Click="DeleteAnswersButton_Click" />
+                </StackPanel>
+
+                <Border Background="#FFF9E5" BorderBrush="#E0C060" BorderThickness="1" CornerRadius="6" Padding="10">
+                    <StackPanel>
+                        <TextBlock FontWeight="Bold" Text="今日の食事と睡眠を確認してください" Margin="0,0,0,6" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="食事をとった時刻" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox x:Name="MealCombo" Width="64" />
+                    <TextBlock Text="時頃" VerticalAlignment="Center" Margin="4,0,20,0" />
+                    <TextBlock Text="睡眠時間 約" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox x:Name="SleepCombo" Width="64" />
+                    <TextBlock Text="時間" VerticalAlignment="Center" Margin="4,0,0,0" />
+                </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- 操作 -->
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="ブラウザ:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="BrowserCombo" Width="140" SelectedIndex="0">
+                    <ComboBoxItem Content="Google Chrome" Tag="chrome" />
+                    <ComboBoxItem Content="Microsoft Edge" Tag="edge" />
+                </ComboBox>
+            </StackPanel>
+
+            <!-- 開発用（既定オフ）。個人情報を含む HTML を保存するため、必要なときだけ利用者が有効にする -->
+            <CheckBox x:Name="CaptureCheckBox" IsChecked="False" Margin="0,0,0,8"
+                      Content="テスト用に各画面の HTML をこの PC に保存する（開発用）"
+                      ToolTip="%LOCALAPPDATA%\KenketsuAutoFill\captures に保存します。回答などの個人情報を含むので共有しないでください" />
+
+            <Button x:Name="StartButton" Content="ログインして事前問診を自動入力" FontSize="16" FontWeight="Bold"
+                    Padding="12,10" Margin="0,0,0,8" Click="StartButton_Click" IsDefault="True" />
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="RetryStartButton" Content="今の画面から入力を続ける" Padding="10,4" Margin="0,0,8,0"
+                        IsEnabled="False" Click="RetryStartButton_Click"
+                        ToolTip="ログイン済みのブラウザで、今表示されている画面から自動入力をやり直します" />
+                <Button x:Name="CloseBrowserButton" Content="ブラウザを閉じる" Padding="10,4"
+                        IsEnabled="False" Click="CloseBrowserButton_Click" />
+            </StackPanel>
+        </StackPanel>
+
+        </StackPanel>
+        </ScrollViewer>
+
+        <!-- 左右の幅を変えられる仕切り -->
+        <GridSplitter Grid.Column="1" Width="6" Margin="4,0" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                      Background="#EEEEEE" ResizeBehavior="PreviousAndNext" />
+
+        <!-- 右列: 状況（常に全体の高さで表示） -->
+        <DockPanel Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Text="状況" FontWeight="Bold" Margin="0,0,0,4" />
+            <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     Background="#FAFAFA" Padding="6" FontFamily="Yu Gothic UI" />
+        </DockPanel>
+    </Grid>
+</Window>
